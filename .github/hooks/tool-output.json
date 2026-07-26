@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "cat > tmp/$(Get-Date -Format 'yyyyMMddHHmmss').json",
+        "powershell": "[Console]::In.ReadToEnd() | Set-Content \"tmp/$(Get-Date -Format 'yyyyMMddHHmmss').json\""
+      }
+    ]
+  }
+}
