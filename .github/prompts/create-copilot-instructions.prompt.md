@@ -3,6 +3,7 @@ name: create-copilot-instructions
 description: 根據提供的資訊生成 Agent 指令檔
 agent: Instructions Generator
 ---
+
 <!-- Tip: Use /create-copilot-instructions in chat to generate content with agent assistance -->
 
 根據以下資訊，在 /.github/instructions 目錄中生成一份 [Name].instructions.md 格式的 Agent 指令檔。

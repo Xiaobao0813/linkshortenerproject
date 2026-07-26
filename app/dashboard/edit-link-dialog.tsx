@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { useState, useTransition, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import { useState, useTransition, useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { updateLinkAction } from './actions';
-import { useRouter } from 'next/navigation';
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { updateLinkAction } from "./actions";
+import { useRouter } from "next/navigation";
 
 interface EditLinkDialogProps {
   open: boolean;
@@ -20,7 +20,11 @@ interface EditLinkDialogProps {
   link: { id: number; url: string; shortCode: string };
 }
 
-export function EditLinkDialog({ open, onOpenChange, link }: EditLinkDialogProps) {
+export function EditLinkDialog({
+  open,
+  onOpenChange,
+  link,
+}: EditLinkDialogProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -73,7 +77,9 @@ export function EditLinkDialog({ open, onOpenChange, link }: EditLinkDialogProps
               required
               disabled={isPending}
             />
-            <p className="text-xs text-muted-foreground">只允許英文、數字、連字號（-）與底線（_）</p>
+            <p className="text-xs text-muted-foreground">
+              只允許英文、數字、連字號（-）與底線（_）
+            </p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="edit-url">原始網址</Label>
@@ -90,11 +96,16 @@ export function EditLinkDialog({ open, onOpenChange, link }: EditLinkDialogProps
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => handleClose(false)} disabled={isPending}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => handleClose(false)}
+              disabled={isPending}
+            >
               取消
             </Button>
             <Button type="submit" disabled={isPending}>
-              {isPending ? '儲存中…' : '儲存'}
+              {isPending ? "儲存中…" : "儲存"}
             </Button>
           </DialogFooter>
         </form>

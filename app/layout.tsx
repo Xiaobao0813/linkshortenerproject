@@ -1,4 +1,10 @@
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import {
+  ClerkProvider,
+  Show,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+} from "@clerk/nextjs";
 import { zhTW } from "@clerk/localizations";
 import { Button } from "@/components/ui/button";
 import { shadcn } from "@clerk/ui/themes";
@@ -18,7 +24,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "LinkShortener",
-  description: "輕鬆將長網址轉換為簡潔短連結，並即時追蹤點擊分析。免費開始使用。",
+  description:
+    "輕鬆將長網址轉換為簡潔短連結，並即時追蹤點擊分析。免費開始使用。",
 };
 
 export default function RootLayout({
@@ -34,7 +41,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ClerkProvider localization={zhTW} appearance={{ theme: shadcn }}>
           <header className="flex justify-between items-center px-6 py-4 border-b">
-            <span className="text-xl font-bold text-foreground">LinkShortener</span>
+            <span className="text-xl font-bold text-foreground">
+              LinkShortener
+            </span>
             <Show when="signed-out">
               <div className="flex gap-2">
                 <SignInButton mode="modal" forceRedirectUrl="/dashboard">

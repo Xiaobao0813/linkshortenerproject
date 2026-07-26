@@ -1,6 +1,6 @@
-import { db } from '@/db';
-import { links } from '@/db/schema';
-import { and, desc, eq } from 'drizzle-orm';
+import { db } from "@/db";
+import { links } from "@/db/schema";
+import { and, desc, eq } from "drizzle-orm";
 
 export async function getUserLinks(userId: string) {
   return db
@@ -10,7 +10,11 @@ export async function getUserLinks(userId: string) {
     .orderBy(desc(links.updatedAt));
 }
 
-export async function createLink(data: { url: string; shortCode: string; userId: string }) {
+export async function createLink(data: {
+  url: string;
+  shortCode: string;
+  userId: string;
+}) {
   return db.insert(links).values({
     url: data.url,
     shortCode: data.shortCode,
@@ -18,7 +22,11 @@ export async function createLink(data: { url: string; shortCode: string; userId:
   });
 }
 
-export async function updateLink(id: number, userId: string, data: { url: string; shortCode: string }) {
+export async function updateLink(
+  id: number,
+  userId: string,
+  data: { url: string; shortCode: string },
+) {
   return db
     .update(links)
     .set({ url: data.url, shortCode: data.shortCode, updatedAt: new Date() })

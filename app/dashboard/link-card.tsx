@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState, useTransition } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Pencil, Trash2 } from 'lucide-react';
+import { useState, useTransition } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Pencil, Trash2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,10 +13,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { EditLinkDialog } from './edit-link-dialog';
-import { deleteLinkAction } from './actions';
-import { useRouter } from 'next/navigation';
+} from "@/components/ui/alert-dialog";
+import { EditLinkDialog } from "./edit-link-dialog";
+import { deleteLinkAction } from "./actions";
+import { useRouter } from "next/navigation";
 
 interface LinkCardProps {
   link: {
@@ -44,9 +44,17 @@ export function LinkCard({ link }: LinkCardProps) {
     <>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-base font-medium">/{link.shortCode}</CardTitle>
+          <CardTitle className="text-base font-medium">
+            /{link.shortCode}
+          </CardTitle>
           <div className="flex gap-2">
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => setEditOpen(true)} aria-label="編輯">
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-8 w-8"
+              onClick={() => setEditOpen(true)}
+              aria-label="編輯"
+            >
               <Pencil />
             </Button>
             <Button
@@ -71,23 +79,23 @@ export function LinkCard({ link }: LinkCardProps) {
             {link.url}
           </a>
           <p className="text-xs text-muted-foreground mt-2">
-            更新於 {new Date(link.updatedAt).toLocaleString('zh-TW')}
+            更新於 {new Date(link.updatedAt).toLocaleString("zh-TW")}
           </p>
         </CardContent>
       </Card>
 
-      <EditLinkDialog
-        open={editOpen}
-        onOpenChange={setEditOpen}
-        link={link}
-      />
+      <EditLinkDialog open={editOpen} onOpenChange={setEditOpen} link={link} />
 
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>確定要刪除此連結？</AlertDialogTitle>
             <AlertDialogDescription>
-              短網址 <span className="font-medium text-foreground">/{link.shortCode}</span> 將被永久刪除，此動作無法復原。
+              短網址{" "}
+              <span className="font-medium text-foreground">
+                /{link.shortCode}
+              </span>{" "}
+              將被永久刪除，此動作無法復原。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -97,7 +105,7 @@ export function LinkCard({ link }: LinkCardProps) {
               disabled={isPending}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isPending ? '刪除中…' : '確認刪除'}
+              {isPending ? "刪除中…" : "確認刪除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

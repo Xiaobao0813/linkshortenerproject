@@ -11,8 +11,8 @@ description: 在實作或修改此專案的身分驗證時，請先閱讀以下�
 
 ## 受保護路由
 
-| 路徑 | 狀態 |
-|---|---|
+| 路徑         | 狀態           |
+| ------------ | -------------- |
 | `/dashboard` | 受保護，需登入 |
 
 - 未登入的使用者存取 `/dashboard` 時，應透過 Clerk Middleware 自動攔截並重新導向至登入流程。
@@ -32,11 +32,11 @@ description: 在實作或修改此專案的身分驗證時，請先閱讀以下�
 
 ```ts
 // middleware.ts
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const isProtectedRoute = createRouteMatcher(['/dashboard(.*)'])
+const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
 
 export default clerkMiddleware(async (auth, req) => {
-  if (isProtectedRoute(req)) await auth.protect()
-})
+  if (isProtectedRoute(req)) await auth.protect();
+});
 ```

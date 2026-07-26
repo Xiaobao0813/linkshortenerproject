@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/card";
 import {
   Link2,
-  BarChart3,
   Zap,
   ShieldCheck,
   Globe,
@@ -24,12 +23,6 @@ const features = [
     title: "一鍵縮短網址",
     description:
       "將冗長的網址瞬間轉化為簡潔的短連結，輕鬆分享至任何平台，讓每個連結都更易於傳播。",
-  },
-  {
-    icon: BarChart3,
-    title: "即時點擊分析",
-    description:
-      "追蹤每條短連結的點擊次數與來源，透過清晰的數據儀表板，全面掌握連結的觸及效果。",
   },
   {
     icon: Zap,
@@ -53,7 +46,7 @@ const features = [
     icon: MousePointerClick,
     title: "簡單直覺的操作",
     description:
-      "清爽的介面設計，無需學習成本，登入即可立即建立短連結並開始追蹤成效。",
+      "清爽的介面設計，無需學習成本，登入即可立即建立短連結並開始分享。",
   },
 ];
 
@@ -75,8 +68,8 @@ export default async function Home() {
             <span className="text-primary">放大您的影響力</span>
           </h1>
           <p className="max-w-xl text-lg text-muted-foreground">
-            LinkShortener 讓您輕鬆將長網址轉換為簡潔的短連結，並提供即時點擊分析，
-            協助您深入了解每一條連結的傳播效果。
+            LinkShortener
+            讓您輕鬆將長網址轉換為簡潔的短連結，立即開始分享至任何平台。
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -99,7 +92,7 @@ export default async function Home() {
           <div className="flex flex-col items-center gap-3 text-center">
             <h2 className="text-3xl font-bold tracking-tight">核心功能特色</h2>
             <p className="max-w-lg text-muted-foreground">
-              從建立短連結到分析點擊數據，LinkShortener 提供您所需的一切工具。
+              LinkShortener 提供您所需的一切工具，輕鬆建立與管理您的短連結。
             </p>
           </div>
           <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

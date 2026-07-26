@@ -12,19 +12,19 @@
 
 ## 技術架構
 
-| 類別 | 技術 |
-|------|------|
-| 框架 | [Next.js](https://nextjs.org) 16 (App Router) |
-| 語言 | TypeScript |
-| 驗證服務 | [Clerk](https://clerk.com)（含繁體中文在地化） |
-| 資料庫 | [Neon](https://neon.tech)（PostgreSQL Serverless） |
-| ORM | [Drizzle ORM](https://orm.drizzle.team) |
-| UI 元件 | [shadcn/ui](https://ui.shadcn.com) + [Base UI](https://base-ui.com) |
-| 樣式 | [Tailwind CSS](https://tailwindcss.com) v4 |
-| 圖示 | [Lucide React](https://lucide.dev) |
-| 驗證 Schema | [Zod](https://zod.dev) |
-| 短代碼產生 | [nanoid](https://github.com/ai/nanoid) |
-| 字體 | Geist / Geist Mono（Google Fonts） |
+| 類別        | 技術                                                                |
+| ----------- | ------------------------------------------------------------------- |
+| 框架        | [Next.js](https://nextjs.org) 16 (App Router)                       |
+| 語言        | TypeScript                                                          |
+| 驗證服務    | [Clerk](https://clerk.com)（含繁體中文在地化）                      |
+| 資料庫      | [Neon](https://neon.tech)（PostgreSQL Serverless）                  |
+| ORM         | [Drizzle ORM](https://orm.drizzle.team)                             |
+| UI 元件     | [shadcn/ui](https://ui.shadcn.com) + [Base UI](https://base-ui.com) |
+| 樣式        | [Tailwind CSS](https://tailwindcss.com) v4                          |
+| 圖示        | [Lucide React](https://lucide.dev)                                  |
+| 驗證 Schema | [Zod](https://zod.dev)                                              |
+| 短代碼產生  | [nanoid](https://github.com/ai/nanoid)                              |
+| 字體        | Geist / Geist Mono（Google Fonts）                                  |
 
 ## 專案結構
 
