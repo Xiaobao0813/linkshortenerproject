@@ -5,8 +5,23 @@ import { z } from "zod";
 import { nanoid } from "nanoid";
 import { createLink, updateLink, deleteLink } from "@/data/links";
 
+const safeUrlSchema = z
+  .string()
+  .url({ message: "請輸入有效的網址" })
+  .refine(
+    (url) => {
+      try {
+        const { protocol } = new URL(url);
+        return protocol === "http:" || protocol === "https:";
+      } catch {
+        return false;
+      }
+    },
+    { message: "只允許 http 或 https 開頭的網址" },
+  );
+
 const schema = z.object({
-  url: z.string().url({ message: "請輸入有效的網址" }),
+  url: safeUrlSchema,
   shortCode: z
     .string()
     .regex(/^[a-zA-Z0-9_-]+$/, { message: "只允許英文、數字、連字號與底線" })
@@ -33,7 +48,7 @@ export async function createLinkAction(input: {
 }
 
 const updateSchema = z.object({
-  url: z.string().url({ message: "請輸入有效的網址" }),
+  url: safeUrlSchema,
   shortCode: z
     .string()
     .min(1, { message: "短網址代碼不得為空" })

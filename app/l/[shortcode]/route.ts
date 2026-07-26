@@ -12,5 +12,16 @@ export async function GET(
     return new NextResponse("Not Found", { status: 404 });
   }
 
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(link.url);
+  } catch {
+    return new NextResponse("Bad Request", { status: 400 });
+  }
+
+  if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+    return new NextResponse("Bad Request", { status: 400 });
+  }
+
   return NextResponse.redirect(link.url, { status: 307 });
 }
