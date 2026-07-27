@@ -14,8 +14,6 @@
 
 ## 截圖預覽
 
-> 可將截圖放置於 `public/screenshots/` 目錄後替換以下路徑。
-
 | 首頁 | Dashboard |
 |------|-----------|
 | ![首頁](public/screenshots/homepage.png) | ![Dashboard](public/screenshots/dashboard.png) |
